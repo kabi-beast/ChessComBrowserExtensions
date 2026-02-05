@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Icon Generator</title>
+</head>
+<body>
+    <canvas id="canvas" width="128" height="128"></canvas>
+    <script>
+        // Simple script to generate PNG icons from the canvas
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        
+        // Draw the icon
+        function drawIcon(size) {
+            canvas.width = size;
+            canvas.height = size;
+            
+            // Background circle
+            ctx.fillStyle = '#4a5568';
+            ctx.beginPath();
+            ctx.arc(size/2, size/2, size/2 - 4, 0, 2 * Math.PI);
+            ctx.fill();
+            
+            // Chess piece (simplified)
+            ctx.fillStyle = '#f7fafc';
+            const centerX = size/2;
+            const centerY = size/2;
+            
+            // Crown
+            ctx.fillRect(centerX - size/6, centerY - size/4, size/3, size/16);
+            
+            // Body
+            ctx.fillStyle = '#e2e8f0';
+            ctx.fillRect(centerX - size/8, centerY - size/8, size/4, size/6);
+            
+            // Base
+            ctx.fillStyle = '#cbd5e0';
+            ctx.fillRect(centerX - size/5, centerY + size/12, size/2.5, size/10);
+            
+            // Streaming indicator
+            ctx.fillStyle = '#e53e3e';
+            ctx.beginPath();
+            ctx.arc(size - size/4, size/4, size/16, 0, 2 * Math.PI);
+            ctx.fill();
+        }
+        
+        // Generate different sizes
+        const sizes = [16, 32, 48, 128];
+        sizes.forEach(size => {
+            drawIcon(size);
+            const link = document.createElement('a');
+            link.download = `icon${size}.png`;
+            link.href = canvas.toDataURL();
+            link.textContent = `Download ${size}x${size} icon`;
+            link.style.display = 'block';
+            link.style.margin = '10px';
+            document.body.appendChild(link);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chess Streamer Detector</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <span class="chess-icon">♔</span>
+                <h1>Streamer Detector</h1>
+            </div>
+        </header>
+
+        <main class="content">
+            <!-- Game Status Section -->
+            <div id="gameStatus" class="section">
+                <div id="noGame" class="status-message">
+                    <span class="icon">🎯</span>
+                    <p>No active chess game detected</p>
+                    <small>Start playing on Chess.com or Lichess</small>
+                </div>
+
+                <div id="gameDetected" class="game-info" style="display: none;">
+                    <div class="opponent-info">
+                        <span class="label">Playing against:</span>
+                        <span id="opponentName" class="opponent-name"></span>
+                        <span id="platform" class="platform-badge"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Streamer Info Section -->
+            <div id="streamerInfo" class="section" style="display: none;">
+                <div id="notStreamer" class="status-message">
+                    <span class="icon">👤</span>
+                    <p>Not a known streamer</p>
+                </div>
+
+                <div id="isStreamer" class="streamer-details" style="display: none;">
+                    <div class="streamer-header">
+                        <span class="icon">🎥</span>
+                        <span class="streamer-label">Streamer Detected!</span>
+                    </div>
+
+                    <div id="streamStatus" class="stream-status">
+                        <div id="offline" class="status offline">
+                            <span class="status-dot"></span>
+                            <span>Currently Offline</span>
+                        </div>
+
+                        <div id="live" class="status live" style="display: none;">
+                            <span class="status-dot"></span>
+                            <span>🔴 LIVE NOW!</span>
+                        </div>
+                    </div>
+
+                    <div id="liveDetails" class="live-details" style="display: none;">
+                        <div class="stream-info">
+                            <div class="stream-title" id="streamTitle"></div>
+                            <div class="stream-meta">
+                                <span id="streamGame" class="stream-game"></span>
+                                <span id="viewerCount" class="viewer-count"></span>
+                            </div>
+                        </div>
+                        <button id="watchStream" class="watch-button">
+                            <span class="icon">📺</span>
+                            Watch Stream
+                        </button>
+                    </div>
+
+                    <div class="platforms">
+                        <span class="platforms-label">Found on:</span>
+                        <div id="platformList" class="platform-list"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Section -->
+            <div class="section">
+                <button id="settingsToggle" class="settings-toggle">
+                    <span class="icon">⚙️</span>
+                    Settings
+                </button>
+
+                <div id="settingsPanel" class="settings-panel" style="display: none;">
+                    <div class="setting-group">
+                        <label for="twitchApiKey">Twitch Client ID:</label>
+                        <input type="text" id="twitchApiKey" placeholder="Enter Twitch Client ID">
+                    </div>
+                    <div class="setting-group">
+                        <label for="youtubeApiKey">YouTube API Key:</label>
+                        <input type="text" id="youtubeApiKey" placeholder="Enter YouTube API Key">
+                    </div>
+                    <button id="saveSettings" class="save-button">Save Settings</button>
+                    <div id="settingsStatus" class="settings-status"></div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <div class="refresh-info">
+                <span id="lastUpdate">Last updated: Never</span>
+                <button id="refreshButton" class="refresh-button">🔄</button>
+            </div>
+        </footer>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>

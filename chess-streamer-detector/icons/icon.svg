@@ -1,0 +1,30 @@
+<svg width="128" height="128" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background circle -->
+  <circle cx="64" cy="64" r="60" fill="#4a5568" stroke="#2d3748" stroke-width="4"/>
+  
+  <!-- Chess piece (King) -->
+  <g transform="translate(64, 64)">
+    <!-- Crown base -->
+    <rect x="-20" y="-25" width="40" height="8" fill="#f7fafc" rx="2"/>
+    
+    <!-- Crown points -->
+    <polygon points="-18,-25 -10,-35 -2,-25 6,-35 14,-25 18,-25 18,-17 -18,-17" fill="#f7fafc"/>
+    
+    <!-- Cross on top -->
+    <rect x="-2" y="-40" width="4" height="12" fill="#f7fafc"/>
+    <rect x="-6" y="-36" width="12" height="4" fill="#f7fafc"/>
+    
+    <!-- Body -->
+    <rect x="-15" y="-17" width="30" height="20" fill="#e2e8f0" rx="3"/>
+    
+    <!-- Base -->
+    <rect x="-22" y="3" width="44" height="12" fill="#cbd5e0" rx="6"/>
+  </g>
+  
+  <!-- Streaming indicator (red dot) -->
+  <circle cx="96" cy="32" r="8" fill="#e53e3e"/>
+  <circle cx="96" cy="32" r="12" fill="none" stroke="#e53e3e" stroke-width="2" opacity="0.5">
+    <animate attributeName="r" values="8;16;8" dur="2s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.5;0;0.5" dur="2s" repeatCount="indefinite"/>
+  </circle>
+</svg>
